@@ -10,7 +10,7 @@ const SubscriptionWidget = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetchWithAuth("http://localhost:8080/api/subscriptions/my")
+    fetchWithAuth("https://forcelabbackend-production.up.railway.app/api/subscriptions/my")
       .then(r => r.ok ? r.json() : null)
       .then(setSub)
       .catch(() => {})

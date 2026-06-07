@@ -1,4 +1,4 @@
-const BASE = 'http://localhost:8080/api';
+const BASE = 'https://forcelabbackend-production.up.railway.app/api';
 
 function getHeaders() {
     const token = sessionStorage.getItem('accessToken');

@@ -21,7 +21,7 @@ const SubscriptionManagerWidget = ({ athletes }) => {
   const [msg, setMsg] = useState("");
 
   useEffect(() => {
-    fetchWithAuth("http://localhost:8080/api/subscriptions/coach")
+    fetchWithAuth("https://forcelabbackend-production.up.railway.app/api/subscriptions/coach")
       .then(r => r.ok ? r.json() : [])
       .then(setSubs)
       .catch(() => {});
@@ -32,7 +32,7 @@ const SubscriptionManagerWidget = ({ athletes }) => {
     setLoading(true);
     try {
       const token = sessionStorage.getItem("accessToken");
-      const res = await fetch("http://localhost:8080/api/subscriptions", {
+      const res = await fetch("https://forcelabbackend-production.up.railway.app/api/subscriptions", {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
         body: JSON.stringify(form),
@@ -42,7 +42,7 @@ const SubscriptionManagerWidget = ({ athletes }) => {
       setMsg(data.message || "Подписка оформлена!");
       setShowForm(false);
       // Обновляем список
-      fetchWithAuth("http://localhost:8080/api/subscriptions/coach")
+      fetchWithAuth("https://forcelabbackend-production.up.railway.app/api/subscriptions/coach")
         .then(r => r.ok ? r.json() : []).then(setSubs);
     } catch (err) {
       setMsg("Ошибка: " + err.message);

@@ -231,7 +231,7 @@ const MyTrainingsPage = () => {
         try {
             setLoading(true);
             const response = await fetchWithAuth(
-                "http://localhost:8080/api/trainings/my-with-status"
+                "https://forcelabbackend-production.up.railway.app/api/trainings/my-with-status"
             );
             if (!response.ok) {
                 const errorData = await response.json().catch(() => ({}));
@@ -258,7 +258,7 @@ const MyTrainingsPage = () => {
                 try {
                     const token = sessionStorage.getItem("accessToken");
                     const res = await fetch(
-                        `http://localhost:8080/api/feedback/attendance/${t.attendanceId}`,
+                        `https://forcelabbackend-production.up.railway.app/api/feedback/attendance/${t.attendanceId}`,
                         { headers: { Authorization: `Bearer ${token}` } }
                     );
                     if (res.ok) {
@@ -287,7 +287,7 @@ const MyTrainingsPage = () => {
     useEffect(() => {
         if (!userId) return;
         const eventSource = new EventSource(
-            `http://localhost:8080/api/sse/subscribe?userId=${userId}`
+            `https://forcelabbackend-production.up.railway.app/api/sse/subscribe?userId=${userId}`
         );
         eventSource.addEventListener("training-updated", () => fetchMyTrainings());
         eventSource.addEventListener("attendance-marked", (event) => {
@@ -315,7 +315,7 @@ const MyTrainingsPage = () => {
     const handleCancelRegistration = async (trainingId) => {
         try {
             const response = await fetchWithAuth(
-                `http://localhost:8080/api/trainings/${trainingId}/cancel`,
+                `https://forcelabbackend-production.up.railway.app/api/trainings/${trainingId}/cancel`,
                 { method: "DELETE" }
             );
             if (!response.ok) throw new Error("Ошибка отмены");
@@ -329,7 +329,7 @@ const MyTrainingsPage = () => {
     const handleSubmitFeedback = async (trainingId, attendanceId, data) => {
         try {
             const token = sessionStorage.getItem("accessToken");
-            const res = await fetch("http://localhost:8080/api/feedback", {
+            const res = await fetch("https://forcelabbackend-production.up.railway.app/api/feedback", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

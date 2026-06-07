@@ -26,7 +26,7 @@ const TrainingPlansPage = () => {
   const getAthleteProfile = async () => {
     try {
       const response = await fetchWithAuth(
-        "http://localhost:8080/api/athletes/profile"
+        "https://forcelabbackend-production.up.railway.app/api/athletes/profile"
       );
       if (response.ok) {
         const profile = await response.json();
@@ -49,7 +49,7 @@ const TrainingPlansPage = () => {
       }
 
       const response = await fetchWithAuth(
-        `http://localhost:8080/api/training-plans/athlete/${id}`
+        `https://forcelabbackend-production.up.railway.app/api/training-plans/athlete/${id}`
       );
 
       if (!response.ok) {
@@ -69,7 +69,7 @@ const TrainingPlansPage = () => {
   const handleStatusChange = async (planId, newStatus) => {
     try {
       const response = await fetchWithAuth(
-        `http://localhost:8080/api/training-plans/${planId}/status`,
+        `https://forcelabbackend-production.up.railway.app/api/training-plans/${planId}/status`,
         {
           method: "PUT",
           headers: {
@@ -92,7 +92,7 @@ const TrainingPlansPage = () => {
   const handleCompleteItem = async (itemId, actualValue) => {
     try {
       const response = await fetchWithAuth(
-        `http://localhost:8080/api/training-plans/items/${itemId}/complete`,
+        `https://forcelabbackend-production.up.railway.app/api/training-plans/items/${itemId}/complete`,
         {
           method: "POST",
           headers: {
@@ -114,7 +114,7 @@ const TrainingPlansPage = () => {
       fetchPlans();
       if (selectedPlan) {
         const response = await fetchWithAuth(
-          `http://localhost:8080/api/training-plans/${selectedPlan.id}`
+          `https://forcelabbackend-production.up.railway.app/api/training-plans/${selectedPlan.id}`
         );
         if (response.ok) {
           const updatedPlan = await response.json();

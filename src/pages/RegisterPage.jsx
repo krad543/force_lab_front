@@ -24,7 +24,7 @@ const RegisterPage = () => {
     // Загружаем клубы для спортсмена
     useEffect(() => {
         if (role === "ATHLETE") {
-            fetch("http://localhost:8080/api/clubs")
+            fetch("https://forcelabbackend-production.up.railway.app/api/clubs")
                 .then(r => r.ok ? r.json() : [])
                 .then(setClubs)
                 .catch(() => { });
@@ -49,7 +49,7 @@ const RegisterPage = () => {
                 sportType: form.sportType,
             };
 
-            const regRes = await fetch("http://localhost:8080/api/auth/register", {
+            const regRes = await fetch("https://forcelabbackend-production.up.railway.app/api/auth/register", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(regBody),
@@ -65,7 +65,7 @@ const RegisterPage = () => {
 
             // 2. Если тренер — создаём клуб
             if (role === "COACH" && form.clubName) {
-                await fetch("http://localhost:8080/api/clubs", {
+                await fetch("https://forcelabbackend-production.up.railway.app/api/clubs", {
                     method: "POST",
                     headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
                     body: JSON.stringify({ name: form.clubName, description: form.clubDescription, sportType: form.sportType }),
@@ -74,7 +74,7 @@ const RegisterPage = () => {
 
             // 3. Если спортсмен выбрал клуб — привязываем
             if (role === "ATHLETE" && form.clubId) {
-                await fetch("http://localhost:8080/api/athletes/profile/club", {
+                await fetch("https://forcelabbackend-production.up.railway.app/api/athletes/profile/club", {
                     method: "PUT",
                     headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
                     body: JSON.stringify({ clubId: form.clubId }),

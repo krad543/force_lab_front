@@ -99,7 +99,7 @@ const GarminImportPage = () => {
       const saved = [];
 
       if (form.distanceMeters) {
-        const res = await fetch("http://localhost:8080/api/progress/records", {
+        const res = await fetch("https://forcelabbackend-production.up.railway.app/api/progress/records", {
           method: "POST", headers,
           body: JSON.stringify({
             exerciseName: `${form.activityType} (${selectedSource?.name||"Импорт"})`,
@@ -112,7 +112,7 @@ const GarminImportPage = () => {
       }
 
       if (form.durationSeconds) {
-        const res = await fetch("http://localhost:8080/api/progress/records", {
+        const res = await fetch("https://forcelabbackend-production.up.railway.app/api/progress/records", {
           method: "POST", headers,
           body: JSON.stringify({
             exerciseName: `${form.activityType} (${selectedSource?.name||"Импорт"})`,
@@ -125,7 +125,7 @@ const GarminImportPage = () => {
       }
 
       if (form.avgHeartRate) {
-        const res = await fetch("http://localhost:8080/api/progress/records", {
+        const res = await fetch("https://forcelabbackend-production.up.railway.app/api/progress/records", {
           method: "POST", headers,
           body: JSON.stringify({
             exerciseName: `Пульс — ${form.activityType} (${selectedSource?.name||"Импорт"})`,

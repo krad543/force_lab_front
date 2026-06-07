@@ -22,7 +22,7 @@ const AchievementsPage = () => {
         if (!token || !athleteId) return;
         const payload = JSON.parse(atob(token.split(".")[1]));
         const userId = payload.sub;
-        const eventSource = new EventSource(`http://localhost:8080/api/sse/subscribe?userId=${userId}`);
+        const eventSource = new EventSource(`https://forcelabbackend-production.up.railway.app/api/sse/subscribe?userId=${userId}`);
         eventSource.addEventListener("attendance-marked", () => { fetchAchievements(athleteId); });
         eventSource.addEventListener("training-updated", () => { fetchAchievements(athleteId); });
         return () => eventSource.close();
@@ -34,7 +34,7 @@ const AchievementsPage = () => {
             if (!token) { setError("Необходимо войти в систему"); setLoading(false); return; }
             const payload = JSON.parse(atob(token.split(".")[1]));
             if (payload.role === "COACH") { setError("Достижения доступны только для спортсменов"); setLoading(false); return; }
-            const profileResponse = await fetchWithAuth("http://localhost:8080/api/athletes/profile");
+            const profileResponse = await fetchWithAuth("https://forcelabbackend-production.up.railway.app/api/athletes/profile");
             if (!profileResponse.ok) {
                 if (profileResponse.status === 404) setError("Профиль спортсмена не найден.");
                 else throw new Error("Ошибка загрузки профиля");
@@ -50,7 +50,7 @@ const AchievementsPage = () => {
         try {
             const id = aId || athleteId;
             if (!id) throw new Error("ID спортсмена не найден");
-            const response = await fetchWithAuth(`http://localhost:8080/api/achievements/athlete/${id}`);
+            const response = await fetchWithAuth(`https://forcelabbackend-production.up.railway.app/api/achievements/athlete/${id}`);
             if (!response.ok) {
                 const errorData = await response.json().catch(() => ({ message: "Ошибка загрузки достижений" }));
                 throw new Error(errorData.message || "Ошибка загрузки достижений");

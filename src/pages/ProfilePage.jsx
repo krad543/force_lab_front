@@ -23,7 +23,7 @@ const ProfilePage = () => {
 
   const fetchProfile = async () => {
     try {
-      const response = await fetchWithAuth("http://localhost:8080/api/profile");
+      const response = await fetchWithAuth("https://forcelabbackend-production.up.railway.app/api/profile");
       if (!response.ok) throw new Error("Ошибка загрузки профиля");
       const data = await response.json();
       setProfile(data);
@@ -43,7 +43,7 @@ const ProfilePage = () => {
   const handleSaveProfile = async () => {
     try {
       const response = await fetchWithAuth(
-        "http://localhost:8080/api/profile",
+        "https://forcelabbackend-production.up.railway.app/api/profile",
         {
           method: "PUT",
           headers: { "Content-Type": "application/json" },

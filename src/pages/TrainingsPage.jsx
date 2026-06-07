@@ -106,7 +106,7 @@ const TrainingsPage = () => {
     const markAttendance = async (trainingId, athleteId, status) => {
         try {
             const response = await fetchWithAuth(
-                `http://localhost:8080/api/trainings/${trainingId}/attendance/${athleteId}`,
+                `https://forcelabbackend-production.up.railway.app/api/trainings/${trainingId}/attendance/${athleteId}`,
                 { method: "PUT", body: JSON.stringify({ status }) }
             );
             const data = await response.json().catch(() => ({}));
@@ -123,9 +123,9 @@ const TrainingsPage = () => {
         try {
             setError(null);
             let url;
-            if (trainingFilter === "upcoming") url = "http://localhost:8080/api/trainings/upcoming";
-            else if (trainingFilter === "active") url = "http://localhost:8080/api/trainings/active-for-marking";
-            else url = "http://localhost:8080/api/trainings/completed";
+            if (trainingFilter === "upcoming") url = "https://forcelabbackend-production.up.railway.app/api/trainings/upcoming";
+            else if (trainingFilter === "active") url = "https://forcelabbackend-production.up.railway.app/api/trainings/active-for-marking";
+            else url = "https://forcelabbackend-production.up.railway.app/api/trainings/completed";
 
             const response = await fetch(url);
             if (!response.ok) throw new Error("Ошибка загрузки");
@@ -142,7 +142,7 @@ const TrainingsPage = () => {
     const fetchMyTrainingsForCalendar = useCallback(async () => {
         if (userRole !== "ATHLETE" || !isLoggedIn) return;
         try {
-            const response = await fetchWithAuth("http://localhost:8080/api/trainings/my-with-status");
+            const response = await fetchWithAuth("https://forcelabbackend-production.up.railway.app/api/trainings/my-with-status");
             if (response.ok) {
                 const data = await response.json();
                 setAllMyTrainings(data);
@@ -154,7 +154,7 @@ const TrainingsPage = () => {
     const fetchAllTrainingsForCalendar = useCallback(async () => {
         if (userRole !== "COACH") return;
         try {
-            const response = await fetch("http://localhost:8080/api/trainings/all");
+            const response = await fetch("https://forcelabbackend-production.up.railway.app/api/trainings/all");
             if (response.ok) {
                 const data = await response.json();
                 setAllMyTrainings(data);
@@ -194,7 +194,7 @@ const TrainingsPage = () => {
     const handleDelete = async (trainingId) => {
         if (!window.confirm("Вы уверены, что хотите удалить эту тренировку?")) return;
         try {
-            const response = await fetchWithAuth(`http://localhost:8080/api/trainings/${trainingId}`, { method: "DELETE" });
+            const response = await fetchWithAuth(`https://forcelabbackend-production.up.railway.app/api/trainings/${trainingId}`, { method: "DELETE" });
             if (!response.ok) throw new Error("Ошибка удаления");
             addNotification("Тренировка удалена", "info");
             fetchTrainings();
@@ -206,7 +206,7 @@ const TrainingsPage = () => {
     const loadParticipants = useCallback(async (training) => {
         setSelectedTraining(training);
         try {
-            const response = await fetchWithAuth(`http://localhost:8080/api/trainings/${training.id}/participants`);
+            const response = await fetchWithAuth(`https://forcelabbackend-production.up.railway.app/api/trainings/${training.id}/participants`);
             if (response.ok) { const data = await response.json(); setParticipants(data); }
         } catch (err) { console.error("Ошибка загрузки участников"); }
         setShowParticipantsModal(true);
@@ -215,7 +215,7 @@ const TrainingsPage = () => {
     useEffect(() => {
         const userId = userData?.sub;
         if (!userId) return;
-        const eventSource = new EventSource(`http://localhost:8080/api/sse/subscribe?userId=${userId}`);
+        const eventSource = new EventSource(`https://forcelabbackend-production.up.railway.app/api/sse/subscribe?userId=${userId}`);
         eventSource.addEventListener("training-updated", () => {
             fetchTrainings();
             if (showParticipantsModal && selectedTraining) loadParticipants(selectedTraining);
@@ -228,7 +228,7 @@ const TrainingsPage = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            const url = editingTraining ? `http://localhost:8080/api/trainings/${editingTraining}` : "http://localhost:8080/api/trainings";
+            const url = editingTraining ? `https://forcelabbackend-production.up.railway.app/api/trainings/${editingTraining}` : "https://forcelabbackend-production.up.railway.app/api/trainings";
             const method = editingTraining ? "PUT" : "POST";
             const response = await fetchWithAuth(url, { method, body: JSON.stringify(formData) });
             if (!response.ok) throw new Error("Ошибка сохранения");
@@ -242,7 +242,7 @@ const TrainingsPage = () => {
     const handleRegister = async (trainingId) => {
         if (!isLoggedIn) { addNotification("Необходимо войти в систему", "info"); navigate("/login"); return; }
         try {
-            const response = await fetchWithAuth(`http://localhost:8080/api/trainings/${trainingId}/register`, { method: "POST" });
+            const response = await fetchWithAuth(`https://forcelabbackend-production.up.railway.app/api/trainings/${trainingId}/register`, { method: "POST" });
             if (!response.ok) { const t = await response.text(); throw new Error(t || "Ошибка регистрации"); }
             addNotification("Вы успешно зарегистрированы!", "success");
             fetchTrainings();
@@ -251,7 +251,7 @@ const TrainingsPage = () => {
 
     const handleCancel = async (trainingId) => {
         try {
-            const response = await fetchWithAuth(`http://localhost:8080/api/trainings/${trainingId}/cancel`, { method: "DELETE" });
+            const response = await fetchWithAuth(`https://forcelabbackend-production.up.railway.app/api/trainings/${trainingId}/cancel`, { method: "DELETE" });
             if (!response.ok) throw new Error("Ошибка отмены");
             addNotification("Регистрация отменена", "info");
             fetchTrainings();

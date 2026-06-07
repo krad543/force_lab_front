@@ -27,7 +27,7 @@ const CoachAthletesPage = () => {
 
     const fetchAthletes = async () => {
         try {
-            const res = await fetchWithAuth("http://localhost:8080/api/coach/athletes");
+            const res = await fetchWithAuth("https://forcelabbackend-production.up.railway.app/api/coach/athletes");
             if (res.ok) { const d = await res.json(); setAthletes(d); }
         } catch (e) { } finally { setLoading(false); }
     };
@@ -35,7 +35,7 @@ const CoachAthletesPage = () => {
     const updateStatus = async (athleteId, status) => {
         try {
             const token = sessionStorage.getItem("accessToken");
-            const res = await fetch(`http://localhost:8080/api/athletes/${athleteId}/status`, {
+            const res = await fetch(`https://forcelabbackend-production.up.railway.app/api/athletes/${athleteId}/status`, {
                 method: "PUT",
                 headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
                 body: JSON.stringify({ status }),
@@ -49,7 +49,7 @@ const CoachAthletesPage = () => {
 
     const assignPlan = async (athleteId, planId) => {
         try {
-            const res = await fetchWithAuth(`http://localhost:8080/api/training-plans/${planId}/assign/${athleteId}`, { method: "POST" });
+            const res = await fetchWithAuth(`https://forcelabbackend-production.up.railway.app/api/training-plans/${planId}/assign/${athleteId}`, { method: "POST" });
             if (!res.ok) throw new Error("Ошибка назначения плана");
             addNotification("План назначен!", "success");
             setShowPlanModal(false);
@@ -58,7 +58,7 @@ const CoachAthletesPage = () => {
 
     const fetchPlans = async () => {
         try {
-            const res = await fetchWithAuth("http://localhost:8080/api/training-plans");
+            const res = await fetchWithAuth("https://forcelabbackend-production.up.railway.app/api/training-plans");
             if (res.ok) { const d = await res.json(); setPlans(d); }
         } catch (e) { }
     };

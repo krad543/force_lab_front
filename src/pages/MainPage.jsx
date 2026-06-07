@@ -132,7 +132,7 @@ const CreateModal = ({ date, onClose, onDone }) => {
         e.preventDefault(); setLoading(true);
         try {
             const token = sessionStorage.getItem("accessToken");
-            const r = await fetch("http://localhost:8080/api/trainings", { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` }, body: JSON.stringify(form) });
+            const r = await fetch("https://forcelabbackend-production.up.railway.app/api/trainings", { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` }, body: JSON.stringify(form) });
             if (!r.ok) throw new Error("Ошибка");
             onDone(); onClose();
         } catch (err) { alert(err.message); } finally { setLoading(false); }
@@ -171,7 +171,7 @@ const MainPage = () => {
 
     const loadTrainings = () => {
         if (!isLoggedIn) return;
-        const url = userRole === "COACH" ? "http://localhost:8080/api/trainings/all" : "http://localhost:8080/api/trainings/my-with-status";
+        const url = userRole === "COACH" ? "https://forcelabbackend-production.up.railway.app/api/trainings/all" : "https://forcelabbackend-production.up.railway.app/api/trainings/my-with-status";
         const fetcher = userRole === "COACH" ? fetch(url) : fetchWithAuth(url);
         fetcher.then(r => r.ok ? r.json() : []).then(setTrainings).catch(() => { });
     };

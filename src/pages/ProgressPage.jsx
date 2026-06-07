@@ -45,7 +45,7 @@ const ProgressPage = () => {
   const fetchProgress = async (userId) => {
     try {
       const profileResponse = await fetchWithAuth(
-        `http://localhost:8080/api/athletes/profile`
+        `https://forcelabbackend-production.up.railway.app/api/athletes/profile`
       );
 
       let athleteId;
@@ -57,7 +57,7 @@ const ProgressPage = () => {
       }
 
       const response = await fetchWithAuth(
-        `http://localhost:8080/api/progress/stats/${athleteId}`
+        `https://forcelabbackend-production.up.railway.app/api/progress/stats/${athleteId}`
       );
 
       if (!response.ok) {
@@ -78,7 +78,7 @@ const ProgressPage = () => {
     e.preventDefault();
     try {
       const profileResponse = await fetchWithAuth(
-        `http://localhost:8080/api/athletes/profile`
+        `https://forcelabbackend-production.up.railway.app/api/athletes/profile`
       );
 
       if (!profileResponse.ok) {
@@ -89,7 +89,7 @@ const ProgressPage = () => {
       const athleteId = profileData.id;
 
       const response = await fetchWithAuth(
-        `http://localhost:8080/api/progress/records/${athleteId}`,
+        `https://forcelabbackend-production.up.railway.app/api/progress/records/${athleteId}`,
         {
           method: "POST",
           headers: {

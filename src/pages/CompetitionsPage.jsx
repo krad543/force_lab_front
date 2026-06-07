@@ -31,7 +31,7 @@ const CompetitionsPage = () => {
     const fetchCompetitions = async () => {
         try {
             const token = sessionStorage.getItem("accessToken");
-            const res = await fetch("http://localhost:8080/api/competitions", {
+            const res = await fetch("https://forcelabbackend-production.up.railway.app/api/competitions", {
                 headers: token ? { Authorization: `Bearer ${token}` } : {}
             });
             if (res.ok) setCompetitions(await res.json());
@@ -42,7 +42,7 @@ const CompetitionsPage = () => {
         e.preventDefault();
         try {
             const token = sessionStorage.getItem("accessToken");
-            const res = await fetch("http://localhost:8080/api/competitions", {
+            const res = await fetch("https://forcelabbackend-production.up.railway.app/api/competitions", {
                 method: "POST",
                 headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
                 body: JSON.stringify(form),
@@ -58,7 +58,7 @@ const CompetitionsPage = () => {
     const joinCompetition = async (compId, action) => {
         try {
             const token = sessionStorage.getItem("accessToken");
-            const res = await fetch(`http://localhost:8080/api/competitions/${compId}/${action}`, {
+            const res = await fetch(`https://forcelabbackend-production.up.railway.app/api/competitions/${compId}/${action}`, {
                 method: "POST", headers: { Authorization: `Bearer ${token}` }
             });
             if (!res.ok) throw new Error(action === "accept" ? "Ошибка записи" : "Ошибка отказа");
@@ -74,8 +74,8 @@ const CompetitionsPage = () => {
             const token = sessionStorage.getItem("accessToken");
             const headers = token ? { Authorization: `Bearer ${token}` } : {};
             const [pRes, mRes] = await Promise.all([
-                fetch(`http://localhost:8080/api/competitions/${comp.id}/participants`, { headers }),
-                fetch(`http://localhost:8080/api/competitions/${comp.id}/matches`, { headers }),
+                fetch(`https://forcelabbackend-production.up.railway.app/api/competitions/${comp.id}/participants`, { headers }),
+                fetch(`https://forcelabbackend-production.up.railway.app/api/competitions/${comp.id}/matches`, { headers }),
             ]);
             if (pRes.ok) setParticipants(await pRes.json());
             if (mRes.ok) setMatches(await mRes.json());
@@ -85,7 +85,7 @@ const CompetitionsPage = () => {
     const saveResult = async (compId, athleteId, value, unit) => {
         try {
             const token = sessionStorage.getItem("accessToken");
-            const res = await fetch(`http://localhost:8080/api/competitions/${compId}/result`, {
+            const res = await fetch(`https://forcelabbackend-production.up.railway.app/api/competitions/${compId}/result`, {
                 method: "PUT",
                 headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
                 body: JSON.stringify({ athleteId, resultValue: parseFloat(value), resultUnit: unit }),

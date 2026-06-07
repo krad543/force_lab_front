@@ -8,7 +8,7 @@ export const useSSE = (userId, onMessage) => {
 
 
         const eventSource = new EventSource(
-            `http://localhost:8080/api/sse/subscribe?userId=${userId}`
+            `https://forcelabbackend-production.up.railway.app/api/sse/subscribe?userId=${userId}`
         );
         eventSourceRef.current = eventSource;
 

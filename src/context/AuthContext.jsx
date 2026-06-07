@@ -49,7 +49,7 @@ export const AuthProvider = ({ children }) => {
     }
 
     try {
-      const response = await fetch("http://localhost:8080/api/auth/refresh", {
+      const response = await fetch("https://forcelabbackend-production.up.railway.app/api/auth/refresh", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ refreshToken: refreshTokenValue }),
@@ -82,7 +82,7 @@ export const AuthProvider = ({ children }) => {
     // Отправляем запрос на сервер для логаута
     const refreshTokenValue = sessionStorage.getItem("refreshToken");
     if (refreshTokenValue) {
-      fetch("http://localhost:8080/api/auth/logout", {
+      fetch("https://forcelabbackend-production.up.railway.app/api/auth/logout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ refreshToken: refreshTokenValue }),

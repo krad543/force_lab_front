@@ -47,7 +47,7 @@ const RatingPage = () => {
             if (selectedStatus !== "ALL") params.append("status", selectedStatus);
             const token = sessionStorage.getItem("accessToken");
             const headers = token ? { Authorization: `Bearer ${token}` } : {};
-            const res = await fetch(`http://localhost:8080/api/rating?${params}`, { headers });
+            const res = await fetch(`https://forcelabbackend-production.up.railway.app/api/rating?${params}`, { headers });
             if (res.ok) setRating(await res.json());
             else setRating([]);
         } catch (e) { setRating([]); } finally { setLoading(false); }
@@ -57,7 +57,7 @@ const RatingPage = () => {
         try {
             const token = sessionStorage.getItem("accessToken");
             const headers = token ? { Authorization: `Bearer ${token}` } : {};
-            const res = await fetch("http://localhost:8080/api/rating/leaders", { headers });
+            const res = await fetch("https://forcelabbackend-production.up.railway.app/api/rating/leaders", { headers });
             if (res.ok) setLeaders(await res.json());
         } catch (e) { }
     };
